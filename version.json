@@ -1,10 +1,10 @@
 {
-  "loader": "2026.12.15.1757-d4366dbb",
+  "loader": "2026.12.15.1829-6af0b0d4",
   "loader_crcs": {
-    "phoenix-windows-x86_64.dll": 3126696425
+    "phoenix-windows-x86_64.dll": 1792092122
   },
   "launcher_crcs": {
-    "sunbird-windows-x86_64.exe": 1317372779
+    "pandacord-windows-x86_64.exe": 2196273129
   },
   "plugins": {}
 }
