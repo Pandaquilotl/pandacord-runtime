@@ -1,0 +1,10 @@
+{
+  "loader": "2026.12.15.1757-d4366dbb",
+  "loader_crcs": {
+    "phoenix-windows-x86_64.dll": 3126696425
+  },
+  "launcher_crcs": {
+    "sunbird-windows-x86_64.exe": 1317372779
+  },
+  "plugins": {}
+}
