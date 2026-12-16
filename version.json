@@ -1,10 +1,10 @@
 {
-  "loader": "2026.12.16.1537-571f7015",
+  "loader": "2026.12.16.2328-b8108ea8",
   "loader_crcs": {
-    "phoenix-windows-x86_64.dll": 697111755
+    "phoenix-windows-x86_64.dll": 3053853689
   },
   "launcher_crcs": {
-    "pandacord-windows-x86_64.exe": 2928591152
+    "pandacord-windows-x86_64.exe": 3065431204
   },
   "plugins": {}
 }
