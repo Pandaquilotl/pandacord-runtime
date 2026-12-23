@@ -1,0 +1,54 @@
+name: pins
+# Moves discord.json to the newest stable Discord when the released Pandacord
+# finds every locator on it, so its "Discord is newer than Pandacord supports"
+# notice clears without a release. Also runs after each release, which brings
+# pandacord's own copy of the list. A build that fails is left for pandacord's
+# check workflow to report.
+on:
+  schedule:
+    - cron: '47 */3 * * *'
+  push:
+    branches: [main]
+    paths: [version.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: pins
+  cancel-in-progress: false
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: site
+      # The whole history, for the commit the released loader was built from.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Pandaquilotl/pandacord
+          path: pandacord
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Check the newest stable Discord
+        run: |
+          commit=$(jq -re '.loader | split("-") | last' site/version.json)
+          git -C pandacord worktree add --detach "$PWD/release" "$commit"
+          sh pandacord/scripts/pin-discord.sh site/discord.json release
+      # Pages doesn't build for a workflow's own push, so it is asked to.
+      - name: Publish the list
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet discord.json && exit 0
+          version=$(jq -r '.distros["windows-x86_64"].version' discord.json)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "discord: list $version as tested" discord.json
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
